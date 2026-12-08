@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Study Notes - Shweta</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #1e1e2f; color: white; text-align: center; padding: 30px 15px; margin: 0; }
+    .box { background: #2c2c44; max-width: 450px; margin: auto; padding: 25px; border-radius: 16px; }
+    h2 { color: #38bdf8; }
+    input { width: 70%; padding: 12px; border-radius: 8px; border: none; font-size: 16px; }
+    button { padding: 12px 18px; border: none; border-radius: 8px; background: #22c55e; color: white; font-weight: bold; cursor: pointer; font-size: 15px; }
+    ul { list-style: none; padding: 0; margin-top: 20px; text-align: left; }
+    li { background: #1e1e2f; padding: 12px; margin: 8px 0; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .del-btn { background: #ff4b5c; padding: 6px 10px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>📝 My Saved Study Notes</h2>
+    <input type="text" id="noteInput" placeholder="Write a note...">
+    <button type="button" onclick="addNote()">Save</button>
+    <ul id="noteList"></ul>
+  </div>
+
+  <script>
+    var notes = JSON.parse(localStorage.getItem("myNotes")) || [];
+
+    function showNotes() {
+      var list = document.getElementById("noteList");
+      list.innerHTML = "";
+      for (var i = 0; i < notes.length; i++) {
+        list.innerHTML += '<li><span>' + notes[i] + '</span><button class="del-btn" onclick="deleteNote(' + i + ')">Delete</button></li>';
+      }
+    }
+
+    function addNote() {
+      var input = document.getElementById("noteInput");
+      if (input.value.trim() === "") return;
+      notes.push(input.value.trim());
+      localStorage.setItem("myNotes", JSON.stringify(notes));
+      input.value = "";
+      showNotes();
+    }
+
+    function deleteNote(index) {
+      notes.splice(index, 1);
+      localStorage.setItem("myNotes", JSON.stringify(notes));
+      showNotes();
+    }
+
+    showNotes();
+  </script>
+</body>
+</html>
